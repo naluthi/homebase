@@ -1,0 +1,27 @@
+{"groups": [
+  {"id": "media", "name": "Media", "tiles": [
+    {"id": "jellyfin", "name": "Jellyfin", "url": "https://{host}", "desc": "Watch movies and shows", "check": "http://127.0.0.1:8096/health", "icon": {"type": "builtin", "value": "jellyfin"}},
+    {"id": "plex", "name": "Plex", "url": "http://{host}:32400/web", "desc": "Second streaming server", "check": "http://127.0.0.1:32400/identity", "icon": {"type": "builtin", "value": "plex"}},
+    {"id": "sonarr", "name": "Sonarr", "url": "http://{host}:8989", "desc": "TV show automation", "check": "http://127.0.0.1:8989/ping", "icon": {"type": "builtin", "value": "sonarr"}},
+    {"id": "radarr", "name": "Radarr", "url": "http://{host}:7878", "desc": "Movie automation", "check": "http://127.0.0.1:7878/ping", "icon": {"type": "builtin", "value": "radarr"}},
+    {"id": "prowlarr", "name": "Prowlarr", "url": "http://{host}:9696", "desc": "Indexer manager", "check": "http://127.0.0.1:9696/ping", "icon": {"type": "builtin", "value": "prowlarr"}}
+  ]},
+  {"id": "downloads", "name": "Downloads", "tiles": [
+    {"id": "qbittorrent", "name": "qBittorrent", "url": "http://{host}:8080", "desc": "Torrent client", "check": "http://127.0.0.1:8080/", "icon": {"type": "builtin", "value": "qbittorrent"}},
+    {"id": "metube", "name": "MeTube", "url": "http://{host}:8081", "desc": "Save web videos", "check": "http://127.0.0.1:8081/", "icon": {"type": "builtin", "value": "metube"}}
+  ]},
+  {"id": "network", "name": "Network & access", "tiles": [
+    {"id": "adguard", "name": "AdGuard Home", "url": "http://{host}", "desc": "Ad blocking and DNS", "check": "http://127.0.0.1:80/", "icon": {"type": "builtin", "value": "adguard-home"}},
+    {"id": "ssh", "name": "SSH to Pi", "url": "ssh://{user}@{host}", "desc": "Opens your terminal app", "check": "tcp://127.0.0.1:22", "icon": {"type": "builtin", "value": "terminal"}},
+    {"id": "files", "name": "Files share", "url": "smb://{host}/Files", "desc": "Personal files", "check": "tcp://127.0.0.1:445", "icon": {"type": "builtin", "value": "files"}},
+    {"id": "mediashare", "name": "Media share", "url": "smb://{host}/Media", "desc": "Library folders", "check": "tcp://127.0.0.1:445", "icon": {"type": "builtin", "value": "samba-server"}},
+    {"id": "tailscale", "name": "Tailscale", "url": "https://login.tailscale.com/admin/machines", "desc": "Devices on your private network", "check": "", "icon": {"type": "builtin", "value": "tailscale"}},
+    {"id": "protonvpn", "name": "Proton VPN", "url": "https://account.proton.me/vpn", "desc": "VPN account and keys", "check": "", "icon": {"type": "builtin", "value": "proton-vpn"}}
+  ]},
+  {"id": "cloud", "name": "Cloud accounts", "tiles": [
+    {"id": "github", "name": "GitHub", "url": "https://github.com", "desc": "", "check": "", "icon": {"type": "builtin", "value": "github"}},
+    {"id": "cloudflare", "name": "Cloudflare", "url": "https://dash.cloudflare.com", "desc": "", "check": "", "icon": {"type": "builtin", "value": "cloudflare"}},
+    {"id": "supabase", "name": "Supabase", "url": "https://supabase.com/dashboard", "desc": "", "check": "", "icon": {"type": "builtin", "value": "supabase"}},
+    {"id": "claude", "name": "Claude", "url": "https://claude.ai", "desc": "", "check": "", "icon": {"type": "builtin", "value": "claude-ai"}}
+  ]}
+]}

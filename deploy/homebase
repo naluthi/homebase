@@ -1,0 +1,25 @@
+#!/bin/sh
+# Helper for the Homebase dashboard.   sudo homebase <command>
+#   set-password   create the account, or reset a forgotten sign-in password
+#   setup-link     show the one-time link for creating the first account
+#   restart        restart the dashboard (do this after changing files in /opt/homebase/server)
+#   logs           show recent log lines
+#   status         is it running, and where is it reachable
+#   test           run the server tests
+set -e
+[ "$(id -u)" -eq 0 ] || { echo "Run with sudo"; exit 1; }
+run() { runuser -u homebase -- env HOMEBASE_DATA=/var/lib/homebase python3 -I /opt/homebase/server/app.py "$@"; }
+case "${1:-}" in
+  set-password) run set-password ;;
+  setup-link)
+    code=$(run setup-token)
+    case "$code" in
+      *" "*) echo "$code" ;;
+      *) . /etc/homebase.env; echo "Open this on a device that has Tailscale turned on:"; echo "  ${HOMEBASE_ORIGINS%%,*}/?setup=$code" ;;
+    esac ;;
+  restart) systemctl restart homebase && echo "Restarted." ;;
+  logs) journalctl -u homebase -n 60 --no-pager ;;
+  status) systemctl --no-pager --lines=0 status homebase || true; tailscale serve status ;;
+  test) cd /opt/homebase && python3 -m unittest discover -s tests ;;
+  *) sed -n '2,8p' "$0" | sed 's/^# \{0,1\}//' ;;
+esac

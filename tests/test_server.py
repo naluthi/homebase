@@ -191,6 +191,8 @@ class HomebaseTests(unittest.TestCase):
         self.assertIn(b"<html", body)
         self.assertIn("script-src 'self'", headers["Content-Security-Policy"])
         self.assertEqual(headers["X-Frame-Options"], "DENY")
+        # A lasting strict-HTTPS rule would cover every port of the host and break the http apps linked from the board.
+        self.assertEqual(headers["Strict-Transport-Security"], "max-age=0")
         for path in ("/../server/app.py", "/..%2f..%2fetc/passwd", "/js/../../server/app.py", "/homebase.db", "/%2e%2e/server/app.py"):
             self.assertEqual(self.s.call("GET", path, raw=True)[0], 404, path)
 

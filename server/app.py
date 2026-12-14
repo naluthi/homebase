@@ -560,7 +560,10 @@ class Handler(BaseHTTPRequestHandler):
         self.send_header("Referrer-Policy", "no-referrer")
         self.send_header("Cross-Origin-Opener-Policy", "same-origin")
         self.send_header("Permissions-Policy", "camera=(), microphone=(), geolocation=()")
-        self.send_header("Strict-Transport-Security", "max-age=31536000")
+        # Deliberately switched off (max-age=0 also erases it from browsers that saw the old header).
+        # This rule covers a whole host name on every port, so it forced the plain-http apps
+        # on this machine (Sonarr, Prowlarr, ...) to https, which they do not speak.
+        self.send_header("Strict-Transport-Security", "max-age=0")
         for key, value in extra:
             self.send_header(key, value)
         self.end_headers()

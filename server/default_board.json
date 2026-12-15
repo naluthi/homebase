@@ -2,6 +2,7 @@
   {"id": "media", "name": "Media", "tiles": [
     {"id": "jellyfin", "name": "Jellyfin", "url": "https://{host}", "desc": "Watch movies and shows", "check": "http://127.0.0.1:8096/health", "icon": {"type": "builtin", "value": "jellyfin"}},
     {"id": "plex", "name": "Plex", "url": "http://{host}:32400/web", "desc": "Second streaming server", "check": "http://127.0.0.1:32400/identity", "icon": {"type": "builtin", "value": "plex"}},
+    {"id": "seerr", "name": "Seerr", "url": "http://{host}:5055", "desc": "Browse and request movies and shows", "check": "http://127.0.0.1:5055/api/v1/status", "icon": {"type": "builtin", "value": "seerr"}},
     {"id": "sonarr", "name": "Sonarr", "url": "http://{host}:8989", "desc": "TV show automation", "check": "http://127.0.0.1:8989/ping", "icon": {"type": "builtin", "value": "sonarr"}},
     {"id": "radarr", "name": "Radarr", "url": "http://{host}:7878", "desc": "Movie automation", "check": "http://127.0.0.1:7878/ping", "icon": {"type": "builtin", "value": "radarr"}},
     {"id": "prowlarr", "name": "Prowlarr", "url": "http://{host}:9696", "desc": "Indexer manager", "check": "http://127.0.0.1:9696/ping", "icon": {"type": "builtin", "value": "prowlarr"}}

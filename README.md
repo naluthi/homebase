@@ -1,6 +1,6 @@
 # Homebase
 
-A private, self-hosted dashboard: app launcher with live status, an encrypted vault for
+A private, self-hosted dashboard: app launcher (one centred grid) with live status, an encrypted vault for
 SSH details and credentials, a notes scratchpad, and live health of the machine it runs on.
 
 - **No dependencies.** The server is one Python file using only the standard library; the

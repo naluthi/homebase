@@ -1,4 +1,5 @@
-// The launcher: groups of app tiles with live status, search, and an edit mode.
+// The launcher: every app tile in one centred grid with live status and search.
+// Groups set the order and appear as sections only in edit mode.
 import { api, state, on, emit, saveDoc } from './api.js';
 import { h, icon, modal, confirmBox, toast, safeHref, uid } from './dom.js';
 
@@ -71,9 +72,13 @@ function draw() {
   }
 
   let shown = 0;
-  groups.forEach((group, index) => {
+  if (!editing) {
+    const tiles = groups.flatMap((g) => g.tiles).filter((t) => matches(t, q));
+    shown = tiles.length;
+    if (shown) parts.push(h('div', { class: 'grid one' }, tiles.map((t) => tileEl(t))));
+  } else groups.forEach((group, index) => {
     const tiles = group.tiles.filter((t) => matches(t, q));
-    if (!tiles.length && (q || !editing)) return;
+    if (!tiles.length && q) return;
     shown += tiles.length;
     const grid = h('div', { class: 'grid' }, tiles.map((t) => tileEl(t)));
     if (editing && !q) grid.append(addTile(group));

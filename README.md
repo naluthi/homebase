@@ -1,5 +1,11 @@
 # Homebase
 
+`Python`  `SQLite`  `JavaScript`  `Tailscale`
+
+[![Homebase launcher showing ten app tiles and system health](docs/preview.webp)](docs/preview.webp)
+
+The status dots show which services responded. The top row summarizes CPU, memory, temperature and disk usage. This example uses simulated services and readings.
+
 A private, self-hosted dashboard: app launcher (one centred grid) with live status, an encrypted vault for
 SSH details and credentials, a notes scratchpad, and live health of the machine it runs on.
 
